@@ -1,0 +1,105 @@
+/* marcadores do Vade Mecum (áreas de interesse) */
+
+.marcadores {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  margin-top: calc(var(--section-y) * 0.85);
+}
+
+/* o título é parte da composição: grande, na fonte do nome da capa */
+.marcadores-titulo {
+  position: relative;
+  z-index: 0;
+  margin: 0;
+  font-family: var(--condensed);
+  font-variation-settings: 'wdth' 62;
+  font-weight: 500;
+  /* uma linha só, cobrindo a pilha como o nome de um capítulo */
+  /* um degrau abaixo do título da seção (até ~80px): grande, mas sem inverter a hierarquia */
+  font-size: clamp(2rem, 0.55rem + 3.9vw, 4rem);
+  white-space: nowrap;
+  line-height: 0.84;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--ruby);
+}
+
+.mt-line { display: block; overflow: hidden; padding-top: 0.14em; margin-top: -0.14em; }
+
+.mt-inner { display: block; }
+
+/* a pilha sangra até a borda direita da tela, como as abas saindo da lateral do livro */
+.marcadores-pilha {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  margin-right: calc((100% - 100vw) / 2);
+  list-style: none;
+}
+
+.marcador { position: relative; }
+
+.marcador + .marcador { margin-top: -14px; }
+
+/* degraus: a aba de cima começa mais à direita; as de baixo avançam em direção ao título */
+.marcador-trilho { margin-left: calc((3 - var(--i)) * 6%); }
+
+.marcador-aba {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: clamp(76px, 6.6vw, 104px);
+  padding: 18px var(--space-6) 18px calc(var(--space-6) + 10px);
+  background: var(--shade);
+  color: var(--on-ruby);
+  /* sombra curta para cima: cada aba pousa sobre a anterior */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 7%),
+    0 -14px 26px -18px rgb(20 4 8 / 60%);
+}
+
+/* a ponta do marcador: faixa mais escura na extremidade */
+.marcador-ponta {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 10px;
+  background: rgb(0 0 0 / 22%);
+}
+
+.marcador-pre {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4d4d8;
+}
+
+.marcador-nome {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.5rem, 0.95rem + 1.7vw, 2.625rem);
+  line-height: 1.05;
+  color: var(--on-ruby);
+}
+
+@media (min-width: 900px) {
+.marcadores { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: start; }
+.marcadores-titulo { grid-column: 1 / -1; }
+.marcadores-pilha { grid-column: 1 / -1; }
+/* degraus: a aba mais longa (a última) termina alinhada embaixo do começo do título */
+.marcador-trilho { margin-left: calc((4 - var(--i)) * 11%); }
+.marcador-nome { white-space: nowrap; }
+}
+
+@media (max-width: 899.98px) {
+.marcador-trilho { margin-left: calc((4 - var(--i)) * 14px); }
+.marcador + .marcador { margin-top: -10px; }
+.marcador-aba { min-height: 64px; padding-block: 14px; flex-wrap: wrap; row-gap: 2px; }
+}
+
+/* as abas sangram até a borda: recorta só na horizontal (clip não quebra o título fixo) */
+.presentation { overflow-x: clip; }
