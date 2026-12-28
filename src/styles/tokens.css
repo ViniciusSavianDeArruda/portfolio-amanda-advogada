@@ -1,28 +1,34 @@
-/* Tokens de design: cores, tipografia, espaços, movimento */
+/*
+  Tokens de design — direção "Rubi da beca".
+  O vermelho é a cor do Direito no Brasil (faixa da beca, rubi do anel):
+  ele é a tinta da página. Fundo osso, corpo de texto em marrom-tinta.
+*/
 
 :root {
-  --ivory: #faf8f3;
-  --white: #ffffff;
-  --sand: #e9e0d2;
-  --sand-soft: #f1ebe0;
-  --champagne: #c2a46d;
-  --gold-text: #7e6230;
-  --graphite: #34312d;
-  --warm-gray: #77716a;
-  --wine: #6e2a35;
-  --border: #e4ded4;
-  --on-dark-soft: #d8d0c3;
-  --ivory-rgb: 250 248 243;
-  --graphite-rgb: 52 49 45;
+  /* cor */
+  --bone: #efebe4;        /* fundo da página */
+  --bone-2: #e6e0d6;      /* um passo de tom: faixas alternadas */
+  --ruby: #6e1423;        /* tinta de títulos, links, CTA e faixas — 9,9:1 no osso */
+  --ruby-deep: #571019;   /* hover/pressionado */
+  --text: #3a2f2c;        /* corpo de texto longo — 10,9:1 */
+  --muted: #5e544f;       /* metadados, rótulos e menu — neutro quente, 6,2:1 */
+  --on-ruby: #efebe4;     /* texto sobre rubi — 9,9:1 */
+  --on-ruby-soft: #e3c7c3;/* texto secundário sobre rubi — 7,4:1 */
+  --gold: #cdae76;        /* só sobre rubi — 5,6:1; nunca sobre o osso */
+  /* capítulo escuro (grafite quente) — campos inteiros de cor por capítulo */
+  --ink-field: #241d1b;
+  --line: rgb(110 20 35 / 16%);
+  --ruby-rgb: 110 20 35;
+  --bone-rgb: 239 235 228;
 
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
-  --text-base: 1.0625rem;
-  --text-lead: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
-  --text-h3: clamp(1.25rem, 0.9rem + 1.2vw, 1.75rem);
-  --text-h2: clamp(2rem, 1.5rem + 3vw, 3.5rem);
-  --text-display: clamp(3.25rem, 1.6rem + 5.6vw, 6rem);
+  /* tipografia: 5 passos visíveis */
+  --text-sm: 0.9375rem;                                   /* 15 — metadados */
+  --text-base: 1.125rem;                                  /* 18 — corpo */
+  --text-lead: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);   /* 20–24 — abertura */
+  --text-h3: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem);     /* 24–34 */
+  --text-h2: clamp(2.5rem, 1.4rem + 4.4vw, 5rem);         /* 40–80 */
 
+  /* espaço */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -32,14 +38,22 @@
   --space-7: 48px;
   --space-8: 72px;
   --space-9: 120px;
-  --section-y: clamp(5rem, 10vw, 9rem);
-  --maxw: 1240px;
+  --section-y: clamp(5.5rem, 11vw, 10rem);
+  --maxw: 1320px;
   --gutter: 20px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 76px;
+  --header-h: 72px;
 
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --sans: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  /* movimento */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 140ms;
+  --dur-ui: 220ms;
+  --dur-hover: 380ms;
+  --dur-enter: 640ms;
+
+  /* famílias */
+  --display: 'Imbue', 'Didot', 'Bodoni 72', Georgia, serif;
+  --sans: 'Albert Sans', 'Segoe UI', system-ui, sans-serif;
+  --condensed: 'Archivo', var(--sans); /* a condensada dos rótulos e do nome da capa */
 }
 
 @media (min-width: 600px) {
@@ -47,5 +61,5 @@
 }
 
 @media (min-width: 900px) {
-:root { --gutter: 48px; --header-h: 88px; }
+:root { --gutter: 48px; --header-h: 84px; }
 }
