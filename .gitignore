@@ -28,3 +28,12 @@ dist-ssr
 
 # Maestri (configuracao local dos agentes)
 .maestri/
+
+# Impeccable (relatorios locais de critica de design)
+.impeccable/
+
+# Skills dos agentes de IA (instrucoes locais, nao fazem parte do site)
+.agents/
+
+# Arquivo-fonte do recorte da foto do Hero (pesado; o site usa os .webp gerados a partir dele)
+src/assets/foto-amanda-recorte-fonte.png
