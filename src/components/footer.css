@@ -1,133 +1,214 @@
-/* 05 Contato (rodapé) */
+/*
+  05 Contato: "a cortina na ordem certa".
+  O nome em largura total abre o rodapé; o contato fica no meio, em duas colunas;
+  a base é um degrau de tom mais escuro. Sem fios: as partes se separam por espaço e cor.
+*/
 
-.site-footer .brand-mark img { height: 56px; }
+.site-footer {
+  background: var(--ruby);
+  color: var(--on-ruby);
+  padding-top: var(--section-y);
+  overflow: hidden;
+}
 
-.site-footer { background: var(--graphite); color: var(--ivory); padding-block: var(--section-y) var(--space-6); }
+.site-footer :focus-visible { outline-color: var(--on-ruby); }
 
-.site-footer :focus-visible { outline-color: var(--ivory); }
+.site-footer ::selection { background: var(--on-ruby); color: var(--ruby); }
 
-.footer-head { display: flex; flex-direction: column; gap: var(--space-4); }
+.footer-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
-.footer-head-text { display: flex; flex-direction: column; align-items: flex-start; }
+/* ---------- o nome, de ponta a ponta ---------- */
+.footer-name {
+  margin: 0;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-size: clamp(3rem, 16vw, 15rem); /* o tamanho certo é medido no script; este vale até ele rodar */
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--on-ruby);
+  user-select: none;
+}
+.footer-name-linha { display: inline-block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.footer-letra {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--i) * 32ms);
+}
+.footer-name.is-on .footer-letra { transform: none; }
 
-.footer-head-text .rule { margin-bottom: var(--space-4); }
+/* ---------- o contato ---------- */
+.footer-corpo { display: grid; gap: var(--space-8); margin-top: var(--space-8); }
 
-.sec-num--dark { color: var(--champagne); }
+.footer-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-5); }
+
+.footer-kicker {
+  margin: 0;
+  color: var(--on-ruby-soft);
+  font-family: var(--condensed);
+  font-variation-settings: 'wdth' 62;
+  font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.footer-kicker::after { display: none; }
 
 .footer-email {
   position: relative;
   display: inline-block;
-  font-family: var(--serif);
-  font-size: clamp(1.25rem, 0.5rem + 4vw, 3.25rem);
-  letter-spacing: -0.015em;
-  line-height: 1.2;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-size: var(--text-h2);
+  line-height: 1;
+  letter-spacing: -0.01em;
   text-decoration: none;
+  color: var(--on-ruby);
   overflow-wrap: anywhere;
-  padding-bottom: 6px;
-  margin-top: var(--space-5);
+  padding-bottom: 8px;
 }
-
 .footer-email::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
-  height: 1px;
-  background: var(--champagne);
-  opacity: 0.55;
-  transition: opacity 300ms var(--ease);
+  height: 2px;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0.25);
+  transition: transform var(--dur-hover) var(--ease-out);
 }
 
-.footer-city { margin-top: var(--space-5); color: var(--on-dark-soft); font-size: var(--text-base); }
+.footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); margin-top: var(--space-2); }
 
-.footer-top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  margin-top: var(--space-8);
-  padding-top: var(--space-6);
-  border-top: 1px solid rgb(var(--ivory-rgb) / 18%);
-}
-
-.brand--light .brand-subtitle { color: var(--on-dark-soft); }
-
-.footer-nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
-
-.footer-nav a {
+/* copiar: os dois rótulos ocupam a mesma célula, então a largura do botão não muda */
+.copy-email {
   position: relative;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 1.5px solid var(--on-ruby);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--on-ruby);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-ui) ease,
+    color var(--dur-ui) ease,
+    transform var(--dur-press) var(--ease-out);
+}
+.copy-email:active { transform: scale(0.97); }
+.copy-email.is-copied { background: var(--on-ruby); color: var(--ruby); }
+.copy-rotulos { display: grid; }
+.copy-rotulo {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: opacity 200ms ease, filter 200ms ease, transform 200ms var(--ease-out);
+}
+.copy-rotulo-feito { opacity: 0; filter: blur(3px); transform: translateY(4px); }
+.copy-email.is-copied .copy-rotulo-copiar { opacity: 0; filter: blur(3px); transform: translateY(-4px); }
+.copy-email.is-copied .copy-rotulo-feito { opacity: 1; filter: none; transform: none; }
+
+.footer-city { margin: 0; color: var(--on-ruby-soft); font-size: var(--text-base); }
+
+/* a coluna da direita: as redes em tamanho de leitura e os atalhos para as seções */
+.footer-lado { display: grid; align-content: start; gap: var(--space-6); }
+.footer-social { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 48px;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  text-decoration: none;
+  color: var(--on-ruby);
+  transition: color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+}
+.social-link svg { width: 26px; height: 26px; stroke: currentColor; flex: none; }
+.social-link:active { transform: scale(0.97); }
+
+.footer-nav { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--space-6); }
+.footer-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-size: var(--text-sm);
   text-decoration: none;
-  color: var(--on-dark-soft);
-  transition: color 200ms ease;
+  color: var(--on-ruby-soft);
+  transition: color var(--dur-ui) ease;
 }
 
-.footer-social { display: flex; gap: var(--space-2); margin-left: -10px; }
+/* entrada do contato: o e-mail primeiro, depois as ações e a coluna das redes */
+.footer-head > *, .footer-lado { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease, transform 700ms var(--ease-out); }
+.footer-head > :nth-child(2) { transition-delay: 70ms; }
+.footer-head > :nth-child(3) { transition-delay: 140ms; }
+.footer-lado { transition-delay: 180ms; }
+.footer-corpo.is-on .footer-head > *, .footer-corpo.is-on .footer-lado { opacity: 1; transform: none; }
 
-.social-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  color: var(--ivory);
-  transition: color 200ms ease, transform 200ms var(--ease);
-}
-
-.social-link svg { width: 24px; height: 24px; stroke: currentColor; }
-
-.social-link:active { transform: scale(0.96); }
-
-.social-link--small { width: 44px; height: 44px; }
-
-.social-link--small svg { width: 20px; height: 20px; }
-
+/* ---------- a base: um degrau de tom, sem fio ---------- */
+.footer-base-faixa { margin-top: var(--space-8); background: var(--ruby-deep); }
 .footer-base {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: 1px solid rgb(var(--ivory-rgb) / 18%);
-  font-size: var(--text-xs);
-  color: var(--on-dark-soft);
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--on-ruby-soft);
 }
-
+.footer-base p { margin: 0; }
 .footer-credit { display: flex; align-items: center; gap: var(--space-2); }
+.credit-link {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--on-ruby-soft);
+  transition: color var(--dur-ui) ease;
+}
+.credit-link svg { width: 18px; height: 18px; stroke: currentColor; }
 
 @media (hover: hover) and (pointer: fine) {
-.footer-nav a:hover { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--champagne); text-underline-offset: 6px; }
-}
-
-@media (hover: hover) and (pointer: fine) {
-.footer-email:hover::after { opacity: 1; }
-}
-
-@media (hover: hover) and (pointer: fine) {
-.social-link:hover { color: var(--champagne); }
-}
-
-@media (min-width: 600px) {
-.footer-top { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.footer-email:hover::after { transform: scaleX(1); }
+.copy-email:not(.is-copied):hover { background: rgb(var(--bone-rgb) / 12%); }
+.footer-nav a:hover,
+.credit-link:hover { color: var(--on-ruby); }
+.social-link:hover { color: var(--gold); }
 }
 
 @media (min-width: 600px) {
 .footer-base { flex-direction: row; justify-content: space-between; align-items: center; }
+.footer-nav { grid-template-columns: repeat(4, max-content); }
 }
 
 @media (min-width: 900px) {
-.footer-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: start; }
-}
-
-@media (min-width: 900px) {
-.footer-head .sec-num { grid-column: 1 / 3; }
-}
-
-@media (min-width: 900px) {
-.footer-head-text { grid-column: 3 / 13; padding-top: 1.1rem; }
+/* o contato à esquerda e as redes à direita: a metade direita deixa de ficar vazia */
+.footer-corpo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-8); align-items: start; }
+.footer-lado { justify-items: end; text-align: right; padding-top: var(--space-6); }
+.footer-social { justify-items: end; }
+.footer-nav { grid-template-columns: repeat(2, max-content); justify-content: end; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-.footer-email::after { transition: none !important; }
+.footer-email::after, .copy-rotulo { transition: none; }
+.footer-letra, .footer-head > *, .footer-lado { transition: none; transform: none; opacity: 1; }
+}
+
+/* na cortina, o rodapé precisa caber numa tela */
+@media (min-width: 900px) and (min-height: 800px) {
+.site-footer { padding-top: var(--space-8); }
+.footer-corpo { margin-top: var(--space-7); }
+.footer-base-faixa { margin-top: var(--space-7); }
 }
