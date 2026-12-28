@@ -1,4 +1,4 @@
-/* Base: reset, foco, seleção, utilidades e reduced-motion global */
+/* Base: reset, tipografia, foco, utilidades e reduced-motion global */
 
 *,
 *::before,
@@ -16,9 +16,9 @@ body {
   min-height: 100vh;
   font-family: var(--sans);
   font-size: var(--text-base);
-  line-height: 1.65;
-  color: var(--graphite);
-  background: var(--ivory);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bone);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   font-synthesis: none;
@@ -45,23 +45,28 @@ dd,
 figure,
 blockquote { margin: 0; }
 
+/* Imbue: serifa condensada de manchete, sempre no peso 400 */
 h1,
 h2,
 h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 400;
-  letter-spacing: -0.015em;
-  line-height: 1.12;
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+  color: var(--ruby);
+  text-wrap: balance;
 }
 
+/* a ênfase vem das palavras, não de um estilo: <em> fica na marcação, sem itálico */
 h1 em,
 h2 em,
-h3 em { font-style: italic; font-weight: 400; }
+h3 em { font-style: normal; }
 
-::selection { background: var(--sand); color: var(--graphite); }
+::selection { background: var(--ruby); color: var(--on-ruby); }
 
 :focus-visible {
-  outline: 2px solid var(--graphite);
+  outline: 2px solid var(--ruby);
   outline-offset: 3px;
 }
 
@@ -81,47 +86,41 @@ main:focus { outline: none; }
   z-index: 100;
   padding: var(--space-3) var(--space-5);
   min-height: 44px;
-  background: var(--graphite);
-  color: var(--ivory);
+  /* osso com borda rubi: aparece sobre a capa rubi e sobre as seções claras */
+  background: var(--bone);
+  color: var(--ruby);
+  border: 1px solid var(--ruby);
   text-decoration: none;
   transform: translateY(-200%);
 }
 
-.skip-link:focus { transform: translateY(0); outline-color: var(--ivory); outline-offset: 2px; }
+.skip-link:focus { transform: translateY(0); outline-color: var(--ruby-deep); outline-offset: 2px; }
 
-.rule { display: block; width: 32px; height: 1px; background: var(--champagne); }
-
-.rule--champagne { margin-bottom: var(--space-4); }
-
-.eyebrow {
+/* rótulo pequeno em caixa normal (substitui os eyebrows em caixa alta espaçada) */
+.label {
   margin: 0;
   font-family: var(--sans);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   line-height: 1.4;
-  color: var(--gold-text);
+  color: var(--muted);
 }
-
-.eyebrow--wine { color: var(--wine); }
-
-.eyebrow--champagne { color: var(--champagne); }
 
 .lead {
-  font-family: var(--serif);
-  font-weight: 400;
   font-size: var(--text-lead);
-  line-height: 1.55;
-  max-width: 62ch;
+  line-height: 1.5;
+  max-width: 34ch;
+  color: var(--text);
 }
+
+/* tratamento único das fotos: unifica origens diferentes sem alterar a aparência */
+.photo { filter: saturate(0.9) sepia(0.06) contrast(1.02); }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-
-@media (min-width: 900px) {
-.entries { grid-column: 3 / 13; }
-}
 
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
 }
+
+/* com a rolagem suave (Lenis) ligada, ela faz o deslize: o smooth nativo atrapalharia */
+html.lenis { scroll-behavior: auto; }
