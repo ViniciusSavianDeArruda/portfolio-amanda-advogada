@@ -1,102 +1,183 @@
-/* 01 Apresentação: manifesto e ficha */
+/* 01 Apresentação — página de abertura: título (Archivo), manifesto em destaque
+   e a faixa rubi com a citação (letreiro no desktop, "a tinta chegando" no celular) */
 
-.presentation-body { display: grid; gap: var(--space-7); grid-column: 1 / -1; min-width: 0; }
+/* a folha sobre a capa: sombra curta só na borda de cima */
+.presentation { padding-bottom: 0; box-shadow: 0 -28px 48px -28px rgb(36 8 14 / 55%); }
 
-.presentation-copy { color: var(--graphite); font-size: var(--text-lead); max-width: 34ch; }
+/* ---------- corpo: o manifesto, na linha toda ---------- */
+.apres-body { grid-column: 1 / -1; display: grid; gap: var(--space-8); min-width: 0; }
 
-.pull-quote {
-  margin-top: var(--space-7);
-  padding-left: var(--space-5);
-  border-left: 2px solid var(--wine);
-  font-family: var(--serif);
-  font-style: italic;
+.apres-manifesto {
+  grid-column: 1 / -1;
+  max-width: none;
+  font-family: var(--sans);
+  font-optical-sizing: auto;
+  font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.125rem);
   font-weight: 400;
-  font-size: var(--text-h3);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  max-width: 28ch;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  color: var(--text);
+  text-wrap: pretty;
 }
 
-.ficha {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  column-gap: var(--space-5);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  align-content: start;
+/* o trecho em rubi com o marca-texto rosa na metade de baixo da linha, como o grifo num código */
+.apres-manifesto em {
+  font-style: normal;
+  color: var(--ruby);
+  background-image: linear-gradient(rgb(244 212 216 / 90%), rgb(244 212 216 / 90%));
+  background-repeat: no-repeat;
+  background-position: 0 86%;
+  background-size: 0% 52%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+  transition: background-size 700ms var(--ease-out);
+  transition-delay: calc(820ms + var(--d, 0ms) * 1.7);
+}
+.apres-manifesto.is-in em { background-size: 100% 52%; }
+
+/* linhas que sobem por máscara, com atrasos que encurtam */
+.apres-manifesto.is-split .line-inner {
+  transform: translateY(105%);
+  transition: transform 680ms var(--ease-out);
+  transition-delay: calc(180ms + var(--d, 0ms));
+}
+.apres-manifesto.is-in .line-inner { transform: none; opacity: 1; }
+
+@media (min-width: 900px) {
+.apres-body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
 }
 
-.fact { padding-block: 20px; min-width: 0; }
+/* título das áreas um degrau abaixo (não compete com o título da seção nem com o letreiro) */
+.marcadores-titulo { font-size: clamp(1.75rem, 1rem + 1.6vw, 2.375rem); }
 
-.fact--areas { grid-column: 1 / -1; border-top: 1px solid var(--border); }
-
-.fact dt {
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-text);
-  margin-bottom: var(--space-2);
+/* ---------- a faixa rubi da citação ---------- */
+.quote-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--section-y);
+  padding-block: clamp(4.5rem, 12vw, 9rem);
+  overflow: clip; /* hidden impediria o letreiro de ficar fixo */
+  background: var(--ruby);
+  color: var(--on-ruby);
+  view-timeline-name: --quote;
 }
 
-.fact dd { font-size: var(--text-sm); }
-
-.fact--areas dt { margin-bottom: var(--space-3); }
-
-.areas-list li {
-  padding-block: var(--space-3);
-  border-top: 1px solid var(--border);
-  font-family: var(--serif);
-  font-size: var(--text-base);
-  line-height: 1.35;
+/* a citação de verdade: parada e inteira (celular, telas baixas, movimento reduzido, navegador sem animation-timeline) */
+.quote-band > .wrap { position: relative; }
+.band-quote {
+  position: relative;
+  max-width: 20ch;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-size: clamp(2rem, 1rem + 3.6vw, 4rem);
+  line-height: 1.06;
 }
-
-.areas-list li:last-child { padding-bottom: 0; }
-
-@media (min-width: 1024px) {
-.presentation-copy { max-width: 30ch; }
+/* a aspa de abertura, dourada e pendurada na margem */
+.band-mark {
+  position: absolute;
+  left: -0.5em;
+  top: -0.16em;
+  font-size: 1.7em;
+  line-height: 1;
+  color: var(--gold);
 }
-
-@media (min-width: 1024px) {
-.pull-quote { max-width: 26ch; margin-top: 56px; }
-}
-
-@media (min-width: 600px) and (max-width: 1023.98px) {
-.presentation-copy { max-width: 42ch; }
-}
-
-@media (min-width: 600px) and (max-width: 1023.98px) {
-.pull-quote { max-width: 34ch; }
-}
-
-@media (min-width: 600px) and (max-width: 1023.98px) {
-.ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--space-7); }
-}
-
-@media (min-width: 600px) and (max-width: 1023.98px) {
-.fact--inst { grid-column: 1; grid-row: 1; }
-}
-
-@media (min-width: 600px) and (max-width: 1023.98px) {
-.fact--period { grid-column: 1; grid-row: 2; }
-}
-
-@media (min-width: 600px) and (max-width: 1023.98px) {
-.fact--areas { grid-column: 2; grid-row: 1 / span 2; border-top: 0; }
+.ink-word { color: var(--on-ruby); }
+.band-grifo {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding-inline: 0.05em;
+  margin-inline: -0.05em;
 }
 
 @media (min-width: 900px) {
-.presentation-body { grid-column: 3 / 13; }
+.band-quote { margin-left: calc((100% + var(--space-6)) / 12 * 1); }
 }
 
-@media (min-width: 1024px) {
-.presentation-body { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-5); align-items: start; }
+@media (max-width: 899.98px) {
+.quote-band { padding-block: clamp(5rem, 22vw, 8rem); }
+.band-quote { max-width: 16ch; padding-top: 0.55em; font-size: clamp(2.75rem, 1rem + 9.6vw, 4.5rem); line-height: 1.02; }
+.band-mark { left: 0; top: -0.2em; }
 }
 
-@media (min-width: 1024px) {
-.manifesto { grid-column: 1 / 8; }
+/* ---------- o letreiro: a citação inteira e o trecho final, correndo com a rolagem (só no desktop) ---------- */
+.band-marquee {
+  display: none;
+  order: 2;
+  gap: 0.1em;
+  padding-block: clamp(4rem, 9vw, 7rem);
+  font-family: var(--condensed);
+  font-stretch: 62%;
+  font-size: clamp(3rem, 1rem + 5.6vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.mq { display: flex; width: max-content; }
+.mq b { font-weight: 400; color: var(--gold); padding-inline: 0.25em; }
+.mq-1 { color: var(--on-ruby); }
+/* a faixa de contorno: acompanhamento, não leitura */
+.mq-2 { color: transparent; -webkit-text-stroke: 1.2px rgb(242 238 232 / 38%); }
+
+/* desktop: o letreiro fica fixo no centro da tela enquanto a faixa passa */
+@media (min-width: 900px) and (min-height: 700px) {
+.quote-band { justify-content: flex-start; }
+/* o respiro usa o tamanho da letra do letreiro, para ele entrar exatamente na altura em que vai fixar */
+.band-marquee { position: sticky; top: calc(50svh - 0.95em); padding-block: 0; }
 }
 
-@media (min-width: 1024px) {
-.ficha { grid-column: 8 / 13; }
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+  /* a aspa sobe quando a faixa entra */
+  .band-mark { animation: mark-in linear both; animation-timeline: --quote; animation-range: entry 20% entry 70%; }
+  }
+
+/*
+  Desktop com animação: a faixa cresce (180svh, com respiro em cima e embaixo), a citação vai só para o
+  leitor de tela e o letreiro corre. Timeline total de 280svh: fixa em ~28% e solta em ~73%.
+*/
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) and (min-height: 700px) {
+  .quote-band { height: 180svh; padding-top: 18svh; padding-bottom: 14svh; }
+  .band-marquee { display: grid; }
+  .quote-band > .wrap {
+    position: absolute;
+    width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .mq-1 { animation: mq-ler linear both; animation-timeline: --quote; animation-range: cover 28% cover 73.2%; }
+  .mq-2 { animation: mq-eco linear both; animation-timeline: --quote; animation-range: cover 28% cover 73.2%; }
+  }
+
+/*
+  Celular e telas baixas: a frase ocupa a faixa e as palavras ganham cor uma a uma no ritmo da rolagem.
+  Só opacidade: a frase está sempre inteira e legível.
+*/
+@media (prefers-reduced-motion: no-preference) and ((max-width: 899.98px) or (max-height: 699.98px)) {
+  .band-quote { view-timeline-name: --tinta; }
+  .ink-word {
+    animation: tinta linear both;
+    animation-timeline: --tinta;
+    animation-range: cover calc(8% + var(--w) * 2.6%) cover calc(16% + var(--w) * 2.6%);
+  }
+  .quote-band .band-mark { animation: tinta linear both; animation-timeline: --tinta; animation-range: cover 4% cover 12%; }
+  }
+}
+
+@keyframes mark-in { from { opacity: 0; transform: translateY(0.12em); } to { opacity: 1; transform: none; } }
+@keyframes mq-ler { from { transform: translateX(var(--mq-from, 0px)); } to { transform: translateX(var(--mq-to, -40%)); } }
+/* a faixa de contorno anda no sentido contrário e mais devagar */
+@keyframes mq-eco { from { transform: translateX(calc(var(--mq-to, -40%) * 0.5)); } to { transform: translateX(var(--mq-from, 0px)); } }
+@keyframes tinta { from { opacity: 0.2; } to { opacity: 1; } }
+
+/* navegação por âncora: tudo já visível ao chegar */
+.is-jumping .apres-manifesto .line-inner { transition: none !important; }
+
+/* movimento reduzido: tudo aparece junto, só com fade */
+@media (prefers-reduced-motion: reduce) {
+.apres-manifesto em { transition: none; }
+.apres-manifesto.is-split .line-inner { transform: none; transition: opacity 150ms ease; transition-delay: 0ms; }
 }

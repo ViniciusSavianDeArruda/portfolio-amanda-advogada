@@ -1,11 +1,11 @@
-import { useMemo, type CSSProperties, type ReactNode } from 'react'
+import { useMemo, type CSSProperties } from 'react'
 import { useReveal } from '../hooks/useReveal'
 import { useLineSplit, type Token } from '../hooks/useLineSplit'
+import { renderWords } from '../lib/renderWords'
 
 export type TitleSegment = { text: string; em?: boolean }
 
 type SectionHeadingProps = {
-  number: string
   eyebrow?: string
   title: TitleSegment[]
   titleId: string
@@ -21,26 +21,7 @@ function toTokens(segments: TitleSegment[]): Token[] {
   )
 }
 
-/* agrupa palavras consecutivas com o mesmo estilo, preservando o <em> */
-function renderWords(tokens: Token[]): ReactNode[] {
-  const out: ReactNode[] = []
-  let index = 0
-  while (index < tokens.length) {
-    const em = tokens[index].em
-    const words: string[] = []
-    while (index < tokens.length && tokens[index].em === em) {
-      words.push(tokens[index].word)
-      index += 1
-    }
-    const text = words.join(' ')
-    if (out.length) out.push(' ')
-    out.push(em ? <em key={index}>{text}</em> : text)
-  }
-  return out
-}
-
 export function SectionHeading({
-  number,
   eyebrow,
   title,
   titleId,
@@ -53,11 +34,10 @@ export function SectionHeading({
 
   return (
     <header ref={ref} className={revealed ? 'sec-head is-revealed' : 'sec-head'}>
-      <span className="sec-num" aria-hidden="true">
-        {number}
-      </span>
+      <div className="sec-kicker">
+        {eyebrow && <p className="label">{eyebrow}</p>}
+      </div>
       <div className="sec-head-text">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2 id={titleId} className={headingClass || undefined}>
           {lines
             ? lines.map((line, index) => (
@@ -74,7 +54,7 @@ export function SectionHeading({
                 <span key={index}>
                   <span
                     ref={setProbe(index)}
-                    style={{ display: 'inline-block', fontStyle: token.em ? 'italic' : undefined }}
+                    style={{ display: 'inline-block' }}
                   >
                     {token.word}
                   </span>

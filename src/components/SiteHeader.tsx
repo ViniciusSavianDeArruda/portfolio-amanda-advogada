@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Brand } from './Brand'
-import { useHeaderCompact } from '../hooks/useHeaderCompact'
+import { useHeaderSheet } from '../hooks/useHeaderSheet'
 import { headerLinks } from '../data/sections'
 import './header.css'
 
 type SiteHeaderProps = { activeId: string | null }
 
 export function SiteHeader({ activeId }: SiteHeaderProps) {
-  const compact = useHeaderCompact()
+  const headerRef = useRef<HTMLElement>(null)
+  const compact = useHeaderSheet(headerRef)
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const navRef = useRef<HTMLElement>(null)
@@ -64,7 +65,7 @@ export function SiteHeader({ activeId }: SiteHeaderProps) {
   }, [close])
 
   return (
-    <header className={compact ? 'site-header is-scrolled' : 'site-header'}>
+    <header ref={headerRef} className={compact ? 'site-header is-scrolled' : 'site-header'}>
       <div className="header-inner">
         <Brand />
 
