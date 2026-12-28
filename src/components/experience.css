@@ -1,88 +1,195 @@
-/* 02 Experiência: linha do tempo */
+/*
+  Experiência — "A linha que costura os autos": papel osso, linha rubi, furos da margem,
+  agulha de metal, anos em Archivo que esticam quando o nó é dado.
+*/
 
-.experience { background: var(--ivory); }
+.experience.linha {
+  position: relative;
+  z-index: 1; /* a linha solta desce por cima do começo da seção seguinte */
+  background: var(--bone-2);
+  color: var(--text);
+}
+.experience.linha ::selection { background: rgb(var(--ruby-rgb) / 18%); color: var(--ruby); }
+.experience.linha :focus-visible { outline-color: var(--ruby); }
+.experience.linha .sec-head .label { color: var(--muted); }
+.experience.linha .sec-head h2 { color: var(--ruby); }
+.experience.linha .sec-head { position: static; grid-column: auto; margin-bottom: var(--space-8); }
 
-.timeline { border-top: 1px solid var(--border); }
-
-.timeline-item {
-  display: grid;
-  gap: var(--space-3);
-  padding-block: var(--space-6);
-  border-bottom: 1px solid var(--border);
+.lt-corpo {
+  --ano-w: 38%;
+  --raia-w: 112px;
+  position: relative;
+  padding-bottom: 0; /* a linha solta sai da seção e segue até o título seguinte */
 }
 
-.timeline-period {
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--gold-text);
-  font-variant-numeric: tabular-nums;
-}
-
-.timeline-role { font-size: var(--text-h3); line-height: 1.2; max-width: 28ch; }
-
-.timeline-place { display: block; margin-top: var(--space-2); font-size: var(--text-sm); color: var(--warm-gray); }
-
-.timeline-desc { margin-top: var(--space-4); max-width: 62ch; }
-
-@media (min-width: 768px) {
-.timeline-item { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-6); }
-}
-
-@media (min-width: 768px) {
-.timeline-period { padding-top: 0.6em; }
-}
-
-@media (min-width: 900px) {
-.timeline { grid-column: 3 / 13; }
-}
-
-.timeline { position: relative; border-top: 1px solid var(--border); --tl-x: 4px; }
-
-.timeline::before,
-.timeline::after {
-  content: '';
+/* a raia: só marca onde a linha passa (o meio da coluna estreita) */
+.lt-raia {
   position: absolute;
-  left: var(--tl-x);
   top: 0;
   bottom: 0;
-  width: 1px;
+  left: var(--ano-w);
+  width: var(--raia-w);
+  pointer-events: none;
 }
 
-.timeline::before { background: var(--border); }
-
-.timeline::after { background: var(--graphite); transform: scaleY(var(--p, 0)); transform-origin: top; }
-
-.timeline-item { position: relative; padding-left: var(--space-5); }
-
-.timeline-item::before {
-  content: '';
+.lt-svg {
   position: absolute;
-  z-index: 1;
-  left: calc(var(--tl-x) - 4px);
-  top: 40px;
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--graphite);
-  border-radius: 50%;
-  background: var(--ivory);
-  transition: background-color 200ms ease-out;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.timeline-item.is-reached::before { background: var(--graphite); }
-
-@media (min-width: 768px) {
-.timeline { --tl-x: calc(11rem + var(--space-6) / 2); }
+.lt-linha {
+  fill: none;
+  stroke: var(--ruby);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-@media (min-width: 768px) {
-.timeline-item { padding-left: 0; grid-template-columns: 11rem minmax(0, 1fr); }
+.lt-solta {
+  fill: none;
+  stroke: var(--ruby);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  opacity: 0.85;
+}
+
+.lt-furo circle {
+  fill: var(--bone);
+  stroke: rgb(var(--ruby-rgb) / 30%);
+  stroke-width: 1.5;
+  transition: stroke 300ms ease;
+}
+.lt-furo.is-on circle { stroke: var(--ruby); }
+
+.lt-agulha {
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.lt-agulha > path {
+  fill: #a39a93;
+  stroke: #6f6761;
+  stroke-width: 0.6;
+}
+.lt-olho { fill: var(--bone-2); }
+
+/* ---- os estágios ---- */
+.lt-lista { position: relative; margin: 0; padding: 0; list-style: none; }
+
+.lt-item {
+  /* anos sem estágio entre um e outro alongam a costura (a escala do tempo é honesta) */
+  margin-top: calc(var(--space-9) + var(--gap, 0) * 22svh);
+}
+.lt-item:first-child { margin-top: var(--space-7); }
+
+.lt-art {
+  display: grid;
+  grid-template-columns: var(--ano-w) var(--raia-w) minmax(0, 1fr);
+  align-items: start;
+}
+
+.lt-ano {
+  grid-column: 1;
+  margin: 0;
+  text-align: right;
+  font-family: var(--condensed);
+  font-size: clamp(2.75rem, 1rem + 3.8vw, 5.5rem);
+  line-height: 0.9;
+  white-space: nowrap; /* o ano estica sem quebrar: nada abaixo dele se mexe */
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+/* o ano espera claro e condensado; com o nó, ganha a tinta e estica */
+.lt-ano-in {
+  display: inline-block;
+  font-variation-settings: 'wdth' 62, 'wght' 500;
+  color: rgb(var(--ruby-rgb) / 24%);
+  transition:
+    font-variation-settings 760ms var(--ease-out),
+    color 420ms ease;
+}
+.lt-item.is-tied .lt-ano-in {
+  font-variation-settings: 'wdth' 100, 'wght' 600;
+  color: var(--ruby);
+}
+
+.lt-texto {
+  grid-column: 3;
+  display: grid;
+  max-width: 34rem;
+  padding-top: 0.4rem;
+}
+
+.lt-fls {
+  font-family: var(--condensed);
+  font-variation-settings: 'wdth' 75;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.lt-cargo {
+  margin: var(--space-3) 0 0;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.75rem, 1rem + 2vw, 3rem);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--ruby);
+}
+.lt-mask { display: block; overflow: clip; padding-bottom: 0.06em; }
+.lt-mask > span { display: block; }
+
+.lt-local {
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.lt-desc {
+  margin: var(--space-3) 0 0;
+  max-width: 54ch;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ---- celular: a linha corre pela margem esquerda, o ano vai para cima do texto ---- */
+@media (max-width: 899.98px) {
+.lt-corpo { --ano-w: 0px; --raia-w: 44px; }
+.lt-art { grid-template-columns: var(--raia-w) minmax(0, 1fr); }
+.lt-ano { grid-column: 2; text-align: left; font-size: clamp(2.75rem, 1rem + 9vw, 4rem); }
+.lt-texto { grid-column: 2; padding-top: var(--space-3); }
+.lt-item { margin-top: calc(var(--space-8) + var(--gap, 0) * 14svh); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-.timeline::after { transform: none; }
+.lt-ano-in { transition: none; font-variation-settings: 'wdth' 100, 'wght' 600; color: var(--ruby); }
+.lt-solta { transition: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-.timeline-item::before { background: var(--graphite); transition: none; }
+/* "Desde": pequeno, acima do ano, na mesma tinta (aparece junto com o nó) */
+.lt-prefixo {
+  display: block;
+  margin-bottom: 0.15em;
+  font-family: var(--condensed);
+  font-variation-settings: 'wdth' 75, 'wght' 600;
+  font-size: clamp(1.125rem, 0.9rem + 0.7vw, 1.5rem);
+  line-height: 1;
+  text-transform: none;
+  color: rgb(var(--ruby-rgb) / 24%);
+  transition: color 420ms ease;
 }
+.lt-item.is-tied .lt-prefixo { color: var(--ruby); }
+@media (prefers-reduced-motion: reduce) {
+.lt-prefixo { color: var(--ruby); transition: none; }
+}
+
+/* fim da seção mais perto do próximo capítulo: a linha solta é que faz a ponte */
+.experience.linha { padding-bottom: var(--space-8); }
