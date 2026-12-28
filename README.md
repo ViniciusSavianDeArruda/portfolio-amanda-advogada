@@ -7,7 +7,8 @@ Portfólio acadêmico de Amanda Quadros, estudante de Direito na Universidade Fr
 - React 19 + TypeScript
 - Vite
 - CSS próprio, sem framework: tokens em `src/styles/tokens.css`, base em `src/styles/base.css` e um arquivo por componente
-- Animações em CSS + IntersectionObserver, sempre com alternativa para `prefers-reduced-motion`
+- Animações em CSS + IntersectionObserver e, nas cenas presas à rolagem, Motion (`motion`): a costura da Experiência, os marcadores da Apresentação, os contadores do Percurso, a panorâmica da Vida acadêmica e o swipe do visualizador de fotos. Os recursos do Motion são carregados sob demanda (`LazyMotion` + `loadFeatures` em `src/lib/motion.ts`), e tudo tem alternativa para `prefers-reduced-motion`
+- Fontes: Imbue (títulos), Albert Sans (texto) e Archivo condensada (rótulos e o nome da capa), via Google Fonts
 
 ## Scripts
 
@@ -25,8 +26,8 @@ npm run preview   # serve o build de produção localmente
 src/
   data/         conteúdo da página (perfil, estágios, percurso, vida acadêmica, seções)
   components/   seções e peças de interface, cada uma com seu CSS
-  hooks/        revelação ao rolar, scroll-spy, progresso de rolagem, divisão de títulos
-  lib/          utilitários (movimento reduzido, clamp)
+  hooks/        revelação ao rolar, scroll-spy, divisão de títulos em linhas, cabeçalho e navegação por âncora
+  lib/          utilitários (movimento reduzido, curva e carregamento do Motion, palavras com <em>)
   styles/       tokens, base e estilos compartilhados de seção
   assets/       fotos em WebP (com variantes -600 para telas menores) e a logo
 public/         favicon, ícone para iPhone e imagem de compartilhamento (Open Graph)
@@ -36,7 +37,9 @@ public/         favicon, ícone para iPhone e imagem de compartilhamento (Open G
 
 Todo o texto da página fica em `src/data/`. Para atualizar uma informação (um estágio, uma atividade, um contato), edite o arquivo correspondente; os componentes não contêm texto de conteúdo.
 
-As seções (menu do topo, rodapé, sumário lateral e números 01–05) vêm de uma única lista em `src/data/sections.ts`.
+As seções (menu do topo e atalhos do rodapé) vêm de uma única lista em `src/data/sections.ts`.
+
+No Percurso, cada item de `src/data/entries.ts` entra sozinho no grupo certo (trabalho ou atividade) e em ordem de data; a contagem da linha de apoio e o período (ex.: 2024–2026) se atualizam juntos. A atividade com 4 fotos ou mais vira a reportagem do fim do grupo.
 
 ## Imagens
 
