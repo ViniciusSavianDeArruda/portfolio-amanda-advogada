@@ -3,11 +3,10 @@ type SocialAccount = { handle: string; url: string }
 export const profile = {
   name: 'Amanda Quadros',
   institution: 'Universidade Franciscana, UFN',
-  period: '8º semestre',
+  period: '9º semestre',
   city: 'Santa Maria, RS',
-  email: 'amandareanteqs@gmail.com',
+  email: 'amandarenataqs@gmail.com',
   hero: {
-    eyebrow: 'Portfólio acadêmico em Direito',
     role: 'Estudante de Direito',
     portraitAlt: 'Amanda Quadros',
     intro:
@@ -15,7 +14,7 @@ export const profile = {
     cta: 'Saiba mais',
   },
   presentation: {
-    copy: 'Sou Amanda Quadros, estudante de Direito na Universidade Franciscana. Acredito que o conhecimento jurídico é uma ferramenta de transformação, e que todo cidadão merece compreender os próprios direitos.',
+    copy: 'Sou Amanda Quadros, estudante do 9º semestre de Direito na Universidade Franciscana (UFN). Acredito que o conhecimento jurídico é uma ferramenta de transformação, e que todo cidadão merece compreender os próprios direitos.',
     quote: '"Estudo Direito para ser a voz de quem não conhece os próprios direitos."',
   },
   areas: [
