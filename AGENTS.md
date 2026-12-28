@@ -4,7 +4,7 @@
 
 Este projeto é o portfólio acadêmico de Amanda Quadros, estudante de Direito. Desenvolva uma experiência editorial, sofisticada, clara e personalizada, com rigor de UI/UX e engenharia de software sênior. Não represente Amanda como advogada formada ou atribua a ela experiência profissional sem confirmação explícita.
 
-Stack do projeto: React, TypeScript e Vite, com CSS próprio organizado em tokens (`src/styles/tokens.css`), base e um arquivo por componente. As animações são feitas em CSS com IntersectionObserver e hooks próprios em `src/hooks/`; Tailwind CSS e Motion for React não fazem parte das dependências. Antes de usar uma biblioteca ou mudar configuração, confira `package.json` e os arquivos de configuração. Não suponha que uma biblioteca esteja instalada nem use APIs ou sintaxe incompatíveis com as versões configuradas. Preserve configurações existentes. Não instale ou atualize dependências a menos que a tarefa vigente solicite isso.
+Stack do projeto: React, TypeScript e Vite, com CSS próprio organizado em tokens (`src/styles/tokens.css`), base e um arquivo por componente. As animações de entrada são feitas em CSS com IntersectionObserver e hooks próprios em `src/hooks/`; Motion for React (`motion`) é usado nas cenas ligadas à rolagem (a costura da Experiência, os marcadores da Apresentação, os contadores do Percurso, a panorâmica da Vida acadêmica) e nos gestos do visualizador de fotos, com os recursos carregados sob demanda via `LazyMotion` (`loadFeatures` em `src/lib/motion.ts`). Tailwind CSS não faz parte das dependências. Antes de usar uma biblioteca ou mudar configuração, confira `package.json` e os arquivos de configuração. Não suponha que uma biblioteca esteja instalada nem use APIs ou sintaxe incompatíveis com as versões configuradas. Preserve configurações existentes. Não instale ou atualize dependências a menos que a tarefa vigente solicite isso.
 
 ## Skills disponíveis
 
@@ -28,21 +28,22 @@ Leia a skill relevante antes de executar a tarefa correspondente e consulte apen
 
 ## Identidade visual
 
-A paleta do projeto é fixa e deve ser aplicada de modo coerente:
+Direção visual "Rubi da beca": o vermelho é a cor do Direito no Brasil (faixa da beca, rubi do anel de formatura) e é a tinta da página. A paleta é fixa e deve ser aplicada de modo coerente (tokens em `src/styles/tokens.css`):
 
-| Papel | Cor |
-| --- | --- |
-| Marfim | `#FAF8F3` |
-| Branco | `#FFFFFF` |
-| Areia | `#E9E0D2` |
-| Dourado champagne | `#C2A46D` |
-| Grafite | `#34312D` |
-| Cinza quente | `#77716A` |
-| Bordas | `#E4DED4` |
+| Papel | Token | Cor | Contraste |
+| --- | --- | --- | --- |
+| Fundo (osso) | `--bone` | `#EFEBE4` | — |
+| Fundo alternado | `--bone-2` | `#E6E0D6` | — |
+| Rubi: títulos, links, CTA, faixas | `--ruby` | `#6E1423` | 9,9:1 no osso |
+| Rubi escuro: hover/pressionado | `--ruby-deep` | `#571019` | 11,8:1 |
+| Corpo de texto (marrom-tinta) | `--text` | `#3A2F2C` | 10,9:1 |
+| Metadados e rótulos | `--muted` | `#8A4A52` | 5,6:1 (5,0:1 no osso-2) |
+| Texto sobre rubi | `--on-ruby` / `--on-ruby-soft` | `#EFEBE4` / `#E3C7C3` | 9,9:1 / 7,4:1 |
+| Dourado (só sobre rubi) | `--gold` | `#CDAE76` | 5,6:1 no rubi |
 
-- Vinho e bordô podem ser usados como acento profissional e comedido — por exemplo em destaques tipográficos, separadores ou elementos decorativos pontuais. Evite usar como cor de fundo dominante ou de forma saturada. Rosa não é adequado para o tom do projeto.
-- Priorize fundos marfim e branco, texto grafite, texto secundário em cinza quente, bordas discretas e dourado champagne como acento comedido. Verifique contraste legível em texto e controles.
-- Prefira uma composição editorial personalizada, tipografia elegante e espaços bem ritmados. Evite aparência genérica de template, excesso de cartões, ornamentos sem função ou clichês visuais jurídicos.
+- O rubi é a cor de títulos, links, ações e das faixas de fundo (citação e contato). Texto longo fica em marrom-tinta para leitura confortável. O dourado aparece só sobre o rubi; nunca sobre o fundo osso, onde não tem contraste. Rosa não é adequado para o tom do projeto.
+- Tipografia: Imbue (serifa condensada de manchete, peso 400, em caixa alta nos títulos) e Albert Sans (texto e interface). Ênfase vem das palavras, não de itálico ou cor; não use mais de duas famílias.
+- Prefira uma composição editorial personalizada, com escala tipográfica forte e espaços bem ritmados. Separe superfícies por tom (osso/osso-2/rubi) em vez de caixas, sombras ou excesso de filetes. Evite aparência genérica de template, excesso de cartões, ornamentos sem função ou clichês visuais jurídicos.
 - Centralize cores em tokens CSS ou no tema Tailwind existente quando aplicável; evite valores duplicados e avulsos.
 
 ## UI, acessibilidade e movimento
