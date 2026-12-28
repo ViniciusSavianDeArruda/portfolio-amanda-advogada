@@ -1,50 +1,76 @@
-/* 04 Vida acadêmica */
+/* 04 Vida acadêmica: a panorâmica do carrossel volta a ser uma imagem só, e a rolagem a leva para o lado */
 
-.life-thumb {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: var(--sand-soft);
-  overflow: hidden;
-  border-radius: 1px;
+.section.life.vida { position: relative; z-index: 1; background: var(--bone); }
+
+/* ---------- comum ---------- */
+.vida-titulo {
+  margin: 0;
+  font-family: var(--display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  line-height: 0.86;
+  text-transform: uppercase;
+  color: var(--ruby);
 }
+.vida-titulo > span { display: block; }
+.vida-legenda { margin: var(--space-6) 0 0; max-width: 44ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); line-height: 1.6; color: var(--text); }
 
-.life-thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* as quatro partes emendadas: sem espaço, sem moldura, sem canto arredondado */
+.vida-pano { display: flex; margin: 0; padding: 0; list-style: none; }
+.vida-pano > li { flex: none; }
+.vida-parte { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: var(--bone-2); cursor: zoom-in; }
+.vida-parte img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.vida-parte:focus-visible { outline-offset: -4px; }
 
-.life-thumb:active { transform: scale(0.99); }
+/* entrada: a panorâmica abre como uma cortina, da esquerda para a direita; o texto sobe junto */
+.vida-pano { clip-path: inset(0 100% 0 0); transition: clip-path 1300ms var(--ease-out) 180ms; }
+.vida-palco.is-on .vida-pano { clip-path: inset(0 0 0 0); }
+.vida-titulo, .vida-legenda { opacity: 0; transform: translateY(20px); transition: opacity 600ms ease, transform 800ms var(--ease-out); }
+.vida-legenda { transition-delay: 90ms; }
+.vida-palco.is-on .vida-titulo, .vida-palco.is-on .vida-legenda { opacity: 1; transform: none; }
 
-.life { background: var(--sand-soft); }
+/* a barra de quanto falta (só quando a seção trava) */
+.vida-progresso { position: absolute; left: 50%; bottom: var(--space-6); width: min(calc(100% - 2 * var(--gutter)), calc(var(--maxw) - 2 * var(--gutter))); height: 3px; transform: translateX(-50%); background: rgb(var(--ruby-rgb) / 16%); }
+.vida-progresso > span { display: block; height: 100%; background: var(--ruby); transform-origin: 0 50%; }
 
-.life .sec-head { margin-bottom: var(--space-6); }
+/* ---------- a panorâmica: no celular corre com o dedo; no computador trava e corre com a rolagem ---------- */
+.vida .vida-titulo { font-size: clamp(3.5rem, 1.5rem + 7vw, 10rem); }
+.vida .vida-trilho { padding-inline: var(--gutter); }
+.vida .vida-pano { margin-top: var(--space-7); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+.vida .vida-pano > li { width: min(82vw, 460px); aspect-ratio: 4 / 5; scroll-snap-align: start; }
 
-.life-caption { color: var(--graphite); max-width: 62ch; margin-bottom: var(--space-7); }
-
-.life-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+.vida.is-pinned { padding-block: 0; }
+.vida.is-pinned .vida-palco { position: sticky; top: 0; height: 100svh; padding-top: var(--header-h); overflow: hidden; }
+.vida.is-pinned .vida-trilho {
+  --margem: max(var(--gutter), calc((100vw - var(--maxw)) / 2 + var(--gutter)));
+  display: flex;
+  align-items: center;
+  gap: var(--space-9);
+  width: max-content;
+  height: 100%;
+  padding-inline: var(--margem);
 }
+.vida.is-pinned .vida-abertura { flex: none; width: clamp(360px, 32vw, 520px); }
+.vida.is-pinned .vida-pano { height: calc(100svh - var(--header-h) - 150px); margin: 0; padding: 0; overflow: visible; }
+.vida.is-pinned .vida-pano > li { width: auto; height: 100%; }
 
-.life-thumb { aspect-ratio: 4 / 5; }
+/* ---------- a dica de arrastar (celular e movimento reduzido: onde a seção não fica presa) ---------- */
+.vida-dica { display: flex; align-items: center; margin-top: var(--space-4); font-size: var(--text-sm); font-weight: 500; color: var(--ruby); }
+.vida-dica-texto { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 14em; margin-right: var(--space-4); overflow: hidden; white-space: nowrap; transition: opacity 240ms ease, max-width 420ms var(--ease-out), margin-right 420ms var(--ease-out); }
+/* depois do primeiro arrasto o aviso sai e a barrinha cresce até ocupar a largura toda */
+.vida-dica.is-arrastou .vida-dica-texto { max-width: 0; margin-right: 0; opacity: 0; }
+.vida-dica-barra { flex: 1; height: 3px; background: rgb(var(--ruby-rgb) / 16%); }
+.vida-dica-barra > span { display: block; height: 100%; background: var(--ruby); transform: scaleX(0); transform-origin: 0 50%; }
 
-@media (hover: hover) and (pointer: fine) {
-.life-thumb:hover .photo { transform: scale(1.03); }
-}
-
-@media (min-width: 900px) {
-.life .sec-head { margin-bottom: var(--space-6); }
-}
-
-@media (min-width: 900px) {
-.life-caption { grid-column: 3 / 11; }
-}
-
-@media (min-width: 900px) {
-.life-grid { grid-column: 3 / 13; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* a espiada: a imagem anda para a esquerda e volta, logo depois de a cortina abrir */
+.vida-pano.is-espiar > li { animation: vida-espiar 1200ms cubic-bezier(0.65, 0, 0.35, 1) 900ms both; }
+@keyframes vida-espiar {
+  0%, 100% { transform: none; }
+  45% { transform: translateX(-64px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-.life-thumb:hover .photo { transform: none; }
+.vida-pano, .vida-titulo, .vida-legenda { transition: none; clip-path: none; opacity: 1; transform: none; }
+.vida-pano.is-espiar > li { animation: none; }
+.vida-dica-texto { transition: none; }
 }
